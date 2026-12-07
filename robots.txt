@@ -1,7 +1,22 @@
-# Borrador en revisión — NO debe aparecer en buscadores.
-# El rastreo se permite a propósito: lo que mantiene el sitio fuera de
-# Google es la etiqueta noindex de las 12 páginas, y para obedecerla el
-# buscador necesita poder entrar y leerla.
-
 User-agent: *
 Allow: /
+
+# Rastreadores de IA: bienvenidos a propósito.
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://caminosconfuturo.github.io/sitemap.xml

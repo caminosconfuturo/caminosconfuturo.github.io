@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Asociación Caminos con Futuro — prototipo
+   Asociación Caminos con Futuro
    Cabecera, pie y elementos flotantes se inyectan aquí para que el prototipo
    tenga una sola fuente de verdad de navegación. En la web final (Lovable /
    framework) esto son componentes; aquí es JS plano y sin dependencias.
@@ -49,26 +49,6 @@ const logoCompleto = () => `
          width="260" height="267">
   </a>`;
 
-
-/* ---------------------------------------------- Aviso de borrador (temporal)
-   Quitar esta función y su llamada cuando la web pase a producción. */
-function bannerBorrador() {
-  const el = document.createElement('div');
-  el.className = 'borrador';
-  el.innerHTML = `
-    <div class="contenedor">
-      <div class="borrador__inner">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
-        <p><b>Borrador de trabajo.</b> Textos provisionales. Los recuadros
-        <span class="muestra">PLACEHOLDER</span> marcan la información que falta.</p>
-        <button class="borrador__cerrar" type="button" aria-label="Ocultar este aviso">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-    </div>`;
-  document.body.insertBefore(el, document.body.firstChild);
-  el.querySelector('button').addEventListener('click', () => el.remove());
-}
 
 /* ---------------------------------------------------------------- Cabecera */
 function cabecera() {
@@ -196,7 +176,7 @@ function flotantes() {
       </ul>
     </nav>
     <aside class="cookies" id="cookies" hidden>
-      <p><strong>Usamos cookies técnicas.</strong> Este prototipo no instala analítica ni cookies de terceros.</p>
+      <p><strong>Usamos cookies técnicas.</strong> Esta web no instala analítica ni cookies publicitarias.</p>
       <div class="acciones">
         <button class="btn btn--verde" type="button" data-cookies="ok">Aceptar</button>
         <a class="btn btn--secundario" href="${raiz()}legal.html">Más información</a>
@@ -276,11 +256,23 @@ function interacciones() {
     }, { passive:true });
   }
 
-  // Formulario de contacto (prototipo: no envía)
+  // Formulario de contacto: abre WhatsApp con el mensaje ya escrito
   const form = document.querySelector('.form');
   if (form) {
     form.addEventListener('submit', e => {
       e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const v = n => (form.elements[n] && form.elements[n].value || '').trim();
+      const lineas = [
+        'Hola, escribo desde la web.',
+        'Nombre: ' + v('nombre'),
+        'Teléfono: ' + v('telefono'),
+        v('email') && 'Email: ' + v('email'),
+        v('edad') && 'Edad: ' + v('edad'),
+        'Área: ' + (v('area') || 'No lo tengo claro'),
+        v('mensaje') && 'Mensaje: ' + v('mensaje')
+      ].filter(Boolean);
+      window.open('https://wa.me/34645788999?text=' + encodeURIComponent(lineas.join('\n')), '_blank', 'noopener');
       const ok = form.querySelector('.form-ok');
       if (ok) { ok.hidden = false; ok.focus(); }
     });
@@ -288,6 +280,5 @@ function interacciones() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  bannerBorrador();
   cabecera(); ctaBand(); pie(); flotantes(); interacciones();
 });
